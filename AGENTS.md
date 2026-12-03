@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Contract analysis architecture
+- Keep document extraction in the browser and AI inference in server-only helpers called by TanStack Start server functions; the demo keeps contract files session-only to avoid retaining confidential content.

@@ -1,23 +1,23 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
-export const Route = createFileRoute("/")({
-  component: Index,
-});
+import { ContractWorkspace } from "@/components/contracts/ContractWorkspace";
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
-}
+export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "AI Contract Analysis | Source-Grounded Review" },
+      {
+        name: "description",
+        content: "Upload a contract to extract key clauses, review potential risks, ask source-backed questions, compare versions, and export a report.",
+      },
+      { property: "og:title", content: "AI Contract Analysis | Source-Grounded Review" },
+      {
+        property: "og:description",
+        content: "A contract review workspace for clause extraction, risk flags, document questions, comparisons, and reports.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+    ],
+  }),
+  component: ContractWorkspace,
+});
